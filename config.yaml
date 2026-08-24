@@ -1,0 +1,86 @@
+# ScrapeFlow Master Configuration
+
+target:
+  name: "Books to Scrape"
+  seed_urls:
+    - "https://books.toscrape.com/catalogue/page-1.html"
+  max_pages: 3
+  crawl_depth: 2
+
+settings:
+  politeness_delay_seconds: 1.0
+  max_retries: 3
+  timeout_seconds: 15
+  respect_robots_txt: true
+  rotate_user_agent: true
+  proxies: [] # Add proxy URLs if needed e.g., ["http://proxy.example.com:8080"]
+
+pagination:
+  next_page_selector_css: "li.next a"
+  next_page_selector_xpath: "//li[@class='next']/a"
+  url_pattern: "https://books.toscrape.com/catalogue/page-{page}.html"
+
+parsing:
+  container_selector_css: "article.product_pod"
+  container_selector_xpath: "//article[contains(@class, 'product_pod')]"
+  
+  fields:
+    - name: "title"
+      type: "string"
+      required: true
+      primary_selector_css: "h3 a"
+      fallback_selectors_css:
+        - "h3"
+        - ".product_pod h3 a"
+      attribute: "title" # Extracts 'title' attribute if available, else element text
+
+    - name: "price"
+      type: "float"
+      required: true
+      primary_selector_css: "p.price_color"
+      fallback_selectors_css:
+        - ".product_price .price_color"
+        - "p[class*='price']"
+      attribute: "text"
+
+    - name: "availability"
+      type: "string"
+      required: false
+      primary_selector_css: "p.instock.availability"
+      fallback_selectors_css:
+        - ".availability"
+        - "p.instock"
+      attribute: "text"
+
+    - name: "rating"
+      type: "integer"
+      required: false
+      primary_selector_css: "p.star-rating"
+      fallback_selectors_css:
+        - "p[class*='star-rating']"
+      attribute: "class" # Parses class e.g., "star-rating Three" -> 3
+
+    - name: "detail_url"
+      type: "url"
+      required: false
+      primary_selector_css: "h3 a"
+      fallback_selectors_css:
+        - "a"
+      attribute: "href"
+
+cleaning:
+  deduplicate_by_fields: ["title", "detail_url"]
+  drop_missing_fields: ["title", "price"]
+  clean_currency_symbols: true # Converts "£51.77" or "$19.99" to 51.77
+  rating_word_map:
+    One: 1
+    Two: 2
+    Three: 3
+    Four: 4
+    Five: 5
+
+output:
+  format: "csv" # Options: csv, json, dataframe
+  output_dir: "output"
+  filename_prefix: "books_dataset"
+  add_metadata: true # Adds source_url, scraped_at_utc, scraper_engine

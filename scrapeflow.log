@@ -1,0 +1,48 @@
+[2026-08-24 20:09:21] [INFO] [ScrapeFlowCLI] Target: Books to Scrape
+[2026-08-24 20:09:21] [INFO] [ScrapeFlowCLI] Selected Engine: BS4
+[2026-08-24 20:09:21] [INFO] [ScrapeFlowCLI] Max Pages Limit: 2
+[2026-08-24 20:09:21] [INFO] [ScrapeFlowCLI] Output Format: both
+[2026-08-24 20:09:21] [INFO] [ScrapeFlowCLI] Initializing BeautifulSoup Engine...
+[2026-08-24 20:09:21] [INFO] [ScrapeFlowCLI] [BS4 Engine] (1/2) Scraping URL: https://books.toscrape.com/catalogue/page-1.html
+[2026-08-24 20:09:22] [INFO] [RobotsChecker] Loaded robots.txt from: https://books.toscrape.com/robots.txt
+[2026-08-24 20:09:22] [INFO] [BS4Fetcher] Fetching URL: https://books.toscrape.com/catalogue/page-1.html
+[2026-08-24 20:09:25] [INFO] [BS4Fetcher] Successfully fetched (200): https://books.toscrape.com/catalogue/page-1.html
+[2026-08-24 20:09:25] [INFO] [HTMLParser] Found 20 container elements on page
+[2026-08-24 20:09:25] [INFO] [Pagination] Discovered next page URL: https://books.toscrape.com/catalogue/page-2.html
+[2026-08-24 20:09:25] [INFO] [ScrapeFlowCLI] [BS4 Engine] (2/2) Scraping URL: https://books.toscrape.com/catalogue/page-2.html
+[2026-08-24 20:09:25] [INFO] [BS4Fetcher] Fetching URL: https://books.toscrape.com/catalogue/page-2.html
+[2026-08-24 20:09:26] [INFO] [BS4Fetcher] Successfully fetched (200): https://books.toscrape.com/catalogue/page-2.html
+[2026-08-24 20:09:26] [INFO] [HTMLParser] Found 20 container elements on page
+[2026-08-24 20:09:26] [INFO] [Pagination] Discovered next page URL: https://books.toscrape.com/catalogue/page-3.html
+[2026-08-24 20:09:26] [INFO] [ScrapeFlowCLI] BS4 Crawling completed. Total raw records extracted: 40
+[2026-08-24 20:09:26] [INFO] [DataCleaner] Data cleaning finished: 40 raw records -> 40 cleaned records
+[2026-08-24 20:09:26] [INFO] [DatasetExporter] Exported CSV & JSON datasets (40 records) -> output\books_dataset_bs4.csv, output\books_dataset_bs4.json
+[2026-08-24 20:09:32] [INFO] [ScrapeFlowCLI] Target: Books to Scrape
+[2026-08-24 20:09:32] [INFO] [ScrapeFlowCLI] Selected Engine: SCRAPY
+[2026-08-24 20:09:32] [INFO] [ScrapeFlowCLI] Max Pages Limit: 2
+[2026-08-24 20:09:32] [INFO] [ScrapeFlowCLI] Output Format: both
+[2026-08-24 20:09:32] [INFO] [ScrapeFlowCLI] Initializing Scrapy Engine...
+[2026-08-24 20:09:32] [ERROR] [ScrapeFlowCLI] Scrapy dependency missing or uninstalled: No module named 'scrapy'
+[2026-08-24 20:10:01] [INFO] [ScrapeFlowCLI] Target: Books to Scrape
+[2026-08-24 20:10:01] [INFO] [ScrapeFlowCLI] Selected Engine: SCRAPY
+[2026-08-24 20:10:01] [INFO] [ScrapeFlowCLI] Max Pages Limit: 2
+[2026-08-24 20:10:01] [INFO] [ScrapeFlowCLI] Output Format: both
+[2026-08-24 20:10:01] [INFO] [ScrapeFlowCLI] Initializing Scrapy Engine...
+[2026-08-24 20:10:01] [ERROR] [ScrapeFlowCLI] Scrapy dependency missing or uninstalled: No module named 'scrapy'
+[2026-08-24 20:10:21] [INFO] [ScrapeFlowCLI] Target: Books to Scrape
+[2026-08-24 20:10:21] [INFO] [ScrapeFlowCLI] Selected Engine: SCRAPY
+[2026-08-24 20:10:21] [INFO] [ScrapeFlowCLI] Max Pages Limit: 2
+[2026-08-24 20:10:21] [INFO] [ScrapeFlowCLI] Output Format: both
+[2026-08-24 20:10:21] [INFO] [ScrapeFlowCLI] Initializing Scrapy Engine...
+[2026-08-24 20:10:21] [ERROR] [ScrapeFlowCLI] Scrapy dependency missing or uninstalled: No module named 'scrapy'
+[2026-08-24 20:11:38] [INFO] [ScrapeFlowCLI] Target: Books to Scrape
+[2026-08-24 20:11:38] [INFO] [ScrapeFlowCLI] Selected Engine: SCRAPY
+[2026-08-24 20:11:38] [INFO] [ScrapeFlowCLI] Max Pages Limit: 2
+[2026-08-24 20:11:38] [INFO] [ScrapeFlowCLI] Output Format: both
+[2026-08-24 20:11:38] [INFO] [ScrapeFlowCLI] Initializing Scrapy Engine...
+[2026-08-24 20:11:41] [INFO] [GenericSpider] [Scrapy] Parsing page 1/2: https://books.toscrape.com/catalogue/page-1.html
+[2026-08-24 20:11:41] [INFO] [GenericSpider] [Scrapy] Following pagination link to: https://books.toscrape.com/catalogue/page-2.html
+[2026-08-24 20:11:43] [INFO] [GenericSpider] [Scrapy] Parsing page 2/2: https://books.toscrape.com/catalogue/page-2.html
+[2026-08-24 20:11:43] [INFO] [ScrapyPipeline] Scrapy Spider finished. Collected 40 items for processing.
+[2026-08-24 20:11:43] [INFO] [DataCleaner] Data cleaning finished: 40 raw records -> 40 cleaned records
+[2026-08-24 20:11:43] [INFO] [DatasetExporter] Exported CSV & JSON datasets (40 records) -> output\scrapy_books_dataset.csv, output\scrapy_books_dataset.json
